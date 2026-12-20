@@ -1,0 +1,12 @@
+{
+  "id": "builtin.llm-systemone",
+  "name": "概率决策引擎 · TypeSafe SystemOne",
+  "version": "3.0.1",
+  "category": "builtin",
+  "locked": false,
+  "defaultEnabled": true,
+  "routes": [],
+  "provides": [
+    "llm.dialect.typesafe-systemone"
+  ]
+}
