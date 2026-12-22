@@ -1,6 +1,6 @@
 [package]
 name = "vantaloom-builtin-llm-systemone"
-version = "3.1.0"
+version = "3.1.1"
 edition = "2021"
 description = "Lossless Rust implementation of Vantaloom builtin.llm-systemone plugin (TypeSafe SystemOne probabilistic decision engine, loopback-http, JSON + Protobuf ConnectRPC)"
 

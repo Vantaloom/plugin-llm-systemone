@@ -1,8 +1,16 @@
 {
   "id": "builtin.llm-systemone",
-  "name": "概率决策引擎 · TypeSafe SystemOne",
-  "version": "3.1.0",
-  "category": "builtin",
+  "name": "TypeSafe SystemOne 协议",
+  "version": "3.1.1",
+  "api": "1.0",
+  "publisher": "Vantaloom",
+  "official": true,
+  "category": "channel",
+  "summary": "模型网关可以接入 TypeSafe SystemOne 渠道",
+  "description": "给模型网关加上 TypeSafe SystemOne 概率决策接口的支持，供语义护栏等功能使用。",
+  "permissions": [
+    "network"
+  ],
   "locked": false,
   "defaultEnabled": true,
   "transport": "loopback-http",
