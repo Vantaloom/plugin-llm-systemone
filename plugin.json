@@ -8,6 +8,13 @@
   "category": "channel",
   "summary": "模型网关可以接入 TypeSafe SystemOne 渠道",
   "description": "给模型网关加上 TypeSafe SystemOne 概率决策接口的支持，供语义护栏等功能使用。",
+  "translations": {
+    "en": {
+      "name": "TypeSafe SystemOne protocol",
+      "summary": "TypeSafe SystemOne channels for the model gateway",
+      "description": "Adds the TypeSafe SystemOne decision API to the model gateway, for the semantic guardrail and others."
+    }
+  },
   "permissions": [
     "network"
   ],
