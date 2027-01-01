@@ -1,8 +1,8 @@
 {
   "id": "builtin.llm-systemone",
   "name": "TypeSafe SystemOne 协议",
-  "version": "3.1.1",
-  "api": "1.0",
+  "version": "3.1.2",
+  "api": "1.5",
   "publisher": "Vantaloom",
   "official": true,
   "category": "channel",

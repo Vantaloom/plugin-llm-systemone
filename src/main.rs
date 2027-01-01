@@ -1,3 +1,5 @@
+#[path = "../../../Vantaloom-ui/sdk/rust/diagnostics.rs"]
+mod diagnostics;
 mod http_server;
 mod proto;
 mod wire;
@@ -84,7 +86,19 @@ impl SystemOneApp {
                     Err(e) => return e.into_response(),
                 };
                 match self.evaluate_upstream_systemone(parsed) {
-                    Ok(resp) => encode_resp(req.codec, &resp),
+                    Ok(resp) => {
+                        if let Some(error) = &resp.upstream_error {
+                            let (code, reason) = match error.http_status {
+                                401 => ("unauthenticated", "http_401"),
+                                403 => ("permission_denied", "http_403"),
+                                429 => ("resource_exhausted", "http_429"),
+                                408 | 504 => ("deadline_exceeded", "timeout"),
+                                _ => ("unavailable", "unknown"),
+                            };
+                            diagnostics::report("systemone.evaluate", code, reason);
+                        }
+                        encode_resp(req.codec, &resp)
+                    }
                     Err(e) => e.into_response(),
                 }
             }
@@ -446,6 +460,7 @@ impl SystemOneApp {
 
 fn main() {
     let env = Arc::new(PluginEnv::from_process(PLUGIN_ID));
+    diagnostics::start(&env.kernel_url, &env.plugin_id, &env.internal_token);
     let app = Arc::new(SystemOneApp::new());
     if let Err(e) = serve_loopback(env, move |req| app.handle(req)) {
         eprintln!("[llm-systemone] fatal: {e}");
